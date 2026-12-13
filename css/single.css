@@ -1,0 +1,100 @@
+  /* ===== 单曲详情页 ===== */
+  .single{position:fixed;inset:0;z-index:58;background:#000;display:none}
+  .single.open{display:block;animation:detailPageIn .4s ease both}
+  .single-scroll{position:absolute;inset:0;overflow-y:auto;padding-bottom:150px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+  .single-scroll::-webkit-scrollbar{width:8px}
+  .single-scroll::-webkit-scrollbar-thumb{background:#333;border-radius:8px}
+  .single-hero{position:relative;height:62vh;min-height:400px;overflow:hidden}
+  .single-hero .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+  .single-hero .bgblur{position:absolute;inset:0;backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px)}
+  .single-hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.5) 72%,#000 100%)}
+  .single-hero .back{
+    position:absolute;left:24px;top:24px;z-index:3;width:42px;height:42px;border-radius:50%;
+    background:rgba(0,0,0,.5);border:none;color:#fff;font-size:28px;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .single-hero .back:hover{background:rgba(0,0,0,.8)}
+  .single-hero .cover-wrap{position:absolute;left:50%;top:9%;transform:translateX(-50%);z-index:2;width:min(46vh,42vw);max-width:340px;cursor:pointer}
+  .single-hero .cover-wrap .ph,.single-hero .cover-wrap img{
+    width:100%;aspect-ratio:1;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.7);display:block;object-fit:cover;
+  }
+  .single-hero .cover-wrap .ph .num{width:64px;height:64px;font-size:26px}
+  .single-main{padding:8px 34px 0;text-align:center}
+  .single-main .stitle{font-size:34px;font-weight:900;line-height:1.15}
+  .single-main .sartist{font-size:16px;color:#c8c8c8;margin-top:8px}
+  .single-ctrl{display:flex;align-items:center;justify-content:center;gap:34px;margin:26px 0 10px}
+  .single-ctrl button{background:none;border:none;color:#ddd;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .single-ctrl button:hover{color:#fff;transform:scale(1.08)}
+  .single-ctrl svg{width:26px;height:26px;fill:currentColor}
+  .single-ctrl .play{width:66px;height:66px;border-radius:50%;background:#fff;color:#000}
+  .single-ctrl .play svg{width:28px;height:28px;fill:#000;margin-left:3px}
+  .single-progress{display:flex;align-items:center;gap:12px;color:#9a9a9a;font-size:12px;margin-top:6px}
+  .single-progress .bar{flex:1;height:4px;background:#333;border-radius:4px;position:relative;max-width:520px;margin:0 auto}
+  .single-progress .bar .fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:#fff;border-radius:4px}
+  .single-progress .bar{cursor:pointer}
+  .single-progress .bar::after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%) scale(0);width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .15s;z-index:2}
+  .single-progress .bar:hover::after,.single-progress .bar.dragging::after{transform:translateY(-50%) scale(1)}
+  .single-lyrics{margin:34px auto 0;max-width:560px;text-align:left}
+  .single-lyrics h4{font-size:15px;color:#fff;margin-bottom:14px}
+  .lyric-list{position:relative;max-height:300px;overflow-y:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+  .lyric-list::-webkit-scrollbar{display:none}
+  .lyric-line{padding:7px 8px;font-size:15px;line-height:1.5;color:#6e6e6e;cursor:pointer;transition:color .3s,font-size .3s,transform .3s;transform-origin:left center}
+  .lyric-line:hover{color:#bdbdbd}
+  .lyric-line.sung{color:#9a9a9a}
+  .lyric-line.active{color:#fff;font-size:18px;font-weight:700;transform:translateX(3px)}
+  .lyric-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px 0 60px;padding-top:22px;border-top:1px solid #1e1e1e}
+  .lyric-brand .mark{width:30px;height:30px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .lyric-brand .mark svg{width:17px;height:17px;fill:#fff}
+  .lyric-brand .name{font-size:15px;font-weight:700;color:#eaeaea;letter-spacing:1px}
+  /* 歌词视图切换按钮：隐藏，返回入口由左上角缩略封面承担 */
+  .back-to-cover{display:none!important}
+  /* ===== 歌词视图：封面缩小停在左上角(保持封面)、歌名移到封面旁、功能键移到歌词下、进度条隐藏 ===== */
+  .single-hero{transition:opacity .45s ease,transform .45s cubic-bezier(.22,.7,.3,1),height .45s cubic-bezier(.22,.7,.3,1)}
+  .single-main{transition:padding-top .45s cubic-bezier(.22,.7,.3,1)}
+  .single.lyrics-view .single-hero{opacity:0;transform:translateY(-40px) scale(.96);height:0;min-height:0;pointer-events:none}
+  .single.lyrics-view .single-main{padding-top:92px;display:flex;flex-direction:column}
+  .single.lyrics-view .single-scroll{scrollbar-width:none}
+  /* 歌名/歌手：固定在左上角缩略封面右侧 */
+  .single.lyrics-view .stitle{position:fixed;left:80px;top:18px;z-index:72;margin:0;text-align:left;font-size:16px;font-weight:800;max-width:calc(100vw - 110px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .single.lyrics-view .sartist{position:fixed;left:80px;top:44px;z-index:72;margin:0;text-align:left;font-size:12px;color:#c8c8c8}
+  /* 进度条在歌词视图隐藏 */
+  .single.lyrics-view .single-progress{display:none}
+  /* 歌词在前，功能按钮移到歌词下方 */
+  .single.lyrics-view .single-lyrics{order:1}
+  .single.lyrics-view .single-ctrl{order:2;margin:14px 0 26px}
+  .single.lyrics-view .lyric-list{max-height:46vh;margin-top:8px}
+  .single.lyrics-view .lyric-line{font-size:17px;padding:9px 8px}
+  .single.lyrics-view .lyric-line.active{font-size:22px}
+  .single.lyrics-view .lyric-brand{margin-bottom:16px}
+  /* 飞行封面：点击大封面后从原位平滑缩小滑到左上角，保持封面显示 */
+  .fly-cover{position:fixed;left:0;top:0;width:0;height:0;z-index:71;display:none;cursor:pointer;
+    transition:left .52s cubic-bezier(.22,.7,.3,1),top .52s cubic-bezier(.22,.7,.3,1),width .52s cubic-bezier(.22,.7,.3,1),height .52s cubic-bezier(.22,.7,.3,1)}
+  .fly-cover .fly-art{width:100%;height:100%;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.7);transition:box-shadow .52s ease}
+  .fly-cover .fly-art img,.fly-cover .fly-art .ph{width:100%;height:100%;object-fit:cover;display:block}
+  .fly-cover .fly-art .ph{display:flex;align-items:center;justify-content:center;background:#1c1c1c;color:#fff}
+  .fly-cover.note .fly-art{box-shadow:0 4px 14px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12)}
+  /* 飞行文字层：标题/歌手随封面一起平滑往返，全程左对齐避免对齐跳变 */
+  .fly-text{position:fixed;z-index:72;margin:0;white-space:nowrap;text-align:left;pointer-events:none;display:none}
+  /* 返回封面时瞬间恢复原布局，避免展开动画与飞回封面不同步 */
+  .single.no-hero-anim .single-hero,.single.no-hero-anim .single-main{transition:none!important}
+
+  @media (max-width:900px){
+    .quick-grid{grid-template-columns:repeat(2,1fr)}
+    .top-zone,.content{padding-left:18px;padding-right:18px}
+    .bottom{padding-left:14px;padding-right:14px;flex-direction:column-reverse;align-items:stretch}
+    .player{max-width:none;margin-left:0}
+    .nav{justify-content:space-between}
+    .nav a{min-width:auto;flex:1}
+    .player .meta{flex:1}
+    .detail-searchrow{padding:70px 18px 0}
+    .detail-body{padding:18px 18px 0}
+    .detail-actions{gap:12px}
+    .detail-actions .right{gap:12px}
+    .artist-hero .hero-info{left:18px;right:18px}
+    .artist-hero .hero-title{font-size:38px}
+    .artist-main{padding:0 18px}
+    .artist-albums{grid-template-columns:repeat(2,1fr)}
+    .single-main{padding:8px 18px 0}
+    .single-main .stitle{font-size:26px}
+    .single-card .stitle{font-size:20px}
+  }
